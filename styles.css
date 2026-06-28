@@ -1,0 +1,8 @@
+:root { --accent: #2cb696; --bg: #fafafa; --card: #fff; --line: #e5e5e5; --muted: #777; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: #222; }
+.app-header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.app-header h1 { font-size: 18px; margin: 0; }
+.stats { color: var(--muted); font-size: 13px; }
+.backup-actions { margin-left: auto; display: flex; gap: 8px; }
+button { cursor: pointer; }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>note読書ログ</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>note読書ログ</h1>
+      <div id="stats" class="stats"></div>
+      <div class="backup-actions">
+        <button id="export-btn" type="button">エクスポート</button>
+        <label class="import-label">インポート
+          <input id="import-input" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section class="add-bar">
+      <input id="url-input" type="url" placeholder="note記事のURLを貼り付け" />
+      <button id="fetch-btn" type="button">取得</button>
+    </section>
+    <div id="add-preview" class="add-preview" hidden></div>
+
+    <section id="filter-bar" class="filter-bar"></section>
+
+    <main id="grid" class="grid"></main>
+
+    <div id="modal-root"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
