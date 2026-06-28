@@ -4,12 +4,15 @@ const STATUS = [['toread', 'あとで読む'], ['reading', '読んでる途中']
 
 export function openEditModal(article, { onSave, onDelete }) {
   const root = document.getElementById('modal-root')
+  const safeHref = /^https?:\/\//i.test(article.url || '')
   root.innerHTML = `
     <div class="modal-overlay">
       <div class="modal">
         <h2 class="modal-title">${escapeHtml(article.title || '(無題)')}</h2>
         <p class="modal-author">${escapeHtml(article.author || '')}</p>
-        <a class="modal-link" href="${escapeAttr(article.url)}" target="_blank" rel="noopener">記事を開く ↗</a>
+        ${safeHref
+          ? `<a class="modal-link" href="${escapeAttr(article.url)}" target="_blank" rel="noopener noreferrer">記事を開く ↗</a>`
+          : `<span class="modal-link-disabled">${escapeHtml(article.url || '')}</span>`}
         <div class="form-row">
           <label>ステータス
             <select name="status">${STATUS.map(([v, l]) => `<option value="${v}"${article.status === v ? ' selected' : ''}>${l}</option>`).join('')}</select>

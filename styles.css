@@ -51,6 +51,7 @@ button { cursor: pointer; }
 .modal-title { font-size: 17px; margin: 0; }
 .modal-author { color: var(--muted); font-size: 13px; margin: 0; }
 .modal-link { color: var(--accent); font-size: 13px; text-decoration: none; }
+.modal-link-disabled { color: var(--muted); font-size: 13px; word-break: break-all; }
 .modal label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #444; }
 .modal input, .modal select, .modal textarea { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
