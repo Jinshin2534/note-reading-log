@@ -1,11 +1,12 @@
 import { load, save } from './io/storage.js'
-import { filterAndSort } from './lib/filter.js'
+import { filterAndSort, uniqueTags, uniqueAuthors } from './lib/filter.js'
 import { renderStats, renderGrid, highlightCard } from './ui/render.js'
 import { fetchArticleHtml } from './io/fetchNote.js'
 import { parseNoteMetadata } from './lib/parseNote.js'
 import { normalizeUrl, idFromUrl, isNoteUrl } from './lib/url.js'
 import { addArticle } from './lib/store.js'
 import { initAddBar } from './ui/addBar.js'
+import { initFilterBar } from './ui/filterBar.js'
 
 const state = {
   articles: load(),
@@ -15,6 +16,7 @@ const state = {
 const els = {
   stats: document.getElementById('stats'),
   grid: document.getElementById('grid'),
+  filterBar: document.getElementById('filter-bar'),
 }
 
 function onCardClick(id) {
@@ -26,10 +28,15 @@ function renderView() {
   renderGrid(els.grid, filterAndSort(state.articles, state.filter), onCardClick)
 }
 
+let filterBar
+
 function onDataChanged() {
   save(state.articles)
+  filterBar.refreshOptions(uniqueTags(state.articles), uniqueAuthors(state.articles))
   renderView()
 }
+
+filterBar = initFilterBar(els.filterBar, state, renderView)
 
 initAddBar({
   deps: { fetchArticleHtml, parseNoteMetadata, normalizeUrl, idFromUrl, isNoteUrl },
