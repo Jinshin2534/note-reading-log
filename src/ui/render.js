@@ -26,7 +26,8 @@ export function renderGrid(el, articles, onCardClick) {
 }
 
 function stars(r = 0) {
-  return '★'.repeat(r) + '☆'.repeat(5 - r)
+  const n = Math.max(0, Math.min(5, r))
+  return '★'.repeat(n) + '☆'.repeat(5 - n)
 }
 
 function card(a, onCardClick) {
@@ -50,8 +51,9 @@ function card(a, onCardClick) {
 
   const body = document.createElement('div')
   body.className = 'card-body'
+  const safeStatus = STATUS_LABEL[a.status] ? a.status : 'toread'
   body.innerHTML = `
-    <span class="badge badge-${a.status}">${STATUS_LABEL[a.status] || ''}</span>
+    <span class="badge badge-${safeStatus}">${STATUS_LABEL[safeStatus]}</span>
     <h2 class="card-title">${escapeHtml(a.title || '(無題)')}</h2>
     <p class="card-author">${escapeHtml(a.author || '')}</p>
     <p class="card-rating">${stars(a.rating || 0)}</p>
