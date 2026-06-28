@@ -19,6 +19,12 @@ describe('addArticle', () => {
     expect(r.articles).toHaveLength(1)
     expect(r.duplicateId).toBe('a1')
   })
+  it('ID重複(URLが違っても)は追加せず duplicateId を返す', () => {
+    const existing = [base()]
+    const r = addArticle(existing, base({ url: 'https://note.com/u/n/other' }))
+    expect(r.articles).toHaveLength(1)
+    expect(r.duplicateId).toBe('a1')
+  })
 })
 
 describe('updateArticle', () => {
