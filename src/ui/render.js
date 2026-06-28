@@ -56,6 +56,7 @@ function card(a, onCardClick) {
     <span class="badge badge-${safeStatus}">${STATUS_LABEL[safeStatus]}</span>
     <h2 class="card-title">${escapeHtml(a.title || '(無題)')}</h2>
     <p class="card-author">${escapeHtml(a.author || '')}</p>
+    ${a.excerpt ? `<p class="card-excerpt">${escapeHtml(a.excerpt)}</p>` : ''}
     <p class="card-rating">${stars(a.rating || 0)}</p>
     <p class="card-tags">${(a.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</p>`
 
