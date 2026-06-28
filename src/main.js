@@ -4,7 +4,8 @@ import { renderStats, renderGrid, highlightCard } from './ui/render.js'
 import { fetchArticleHtml } from './io/fetchNote.js'
 import { parseNoteMetadata } from './lib/parseNote.js'
 import { normalizeUrl, idFromUrl, isNoteUrl } from './lib/url.js'
-import { addArticle } from './lib/store.js'
+import { addArticle, updateArticle, removeArticle } from './lib/store.js'
+import { openEditModal } from './ui/editModal.js'
 import { initAddBar } from './ui/addBar.js'
 import { initFilterBar } from './ui/filterBar.js'
 
@@ -20,7 +21,12 @@ const els = {
 }
 
 function onCardClick(id) {
-  console.log('card clicked:', id) // Task 10 で編集モーダルに差し替え
+  const article = state.articles.find((a) => a.id === id)
+  if (!article) return
+  openEditModal(article, {
+    onSave: (patch) => { state.articles = updateArticle(state.articles, id, patch, Date.now()); onDataChanged() },
+    onDelete: () => { state.articles = removeArticle(state.articles, id); onDataChanged() },
+  })
 }
 
 function renderView() {

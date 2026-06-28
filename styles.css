@@ -46,3 +46,14 @@ button { cursor: pointer; }
 .status-tabs { display: flex; gap: 4px; }
 .status-tabs button { background: #fff; border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; font-size: 13px; }
 .status-tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+.modal { background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 10px; max-height: 90vh; overflow: auto; }
+.modal-title { font-size: 17px; margin: 0; }
+.modal-author { color: var(--muted); font-size: 13px; margin: 0; }
+.modal-link { color: var(--accent); font-size: 13px; text-decoration: none; }
+.modal label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #444; }
+.modal input, .modal select, .modal textarea { padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.modal-actions { display: flex; gap: 8px; margin-top: 6px; }
+.modal-save { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; }
+.modal-delete { background: #fff; color: #c0392b; border: 1px solid #e0b4ad; padding: 8px 16px; border-radius: 6px; }
+.modal-cancel { background: #fff; border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; margin-left: auto; }
