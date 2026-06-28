@@ -1,3 +1,5 @@
+import { sanitizeImportedArticles } from '../lib/importData.js'
+
 export function initBackup({ getArticles, setArticles }) {
   const exportBtn = document.getElementById('export-btn')
   const importInput = document.getElementById('import-input')
@@ -17,9 +19,9 @@ export function initBackup({ getArticles, setArticles }) {
     if (!file) return
     try {
       const data = JSON.parse(await file.text())
-      if (!Array.isArray(data.articles)) throw new Error('bad format')
-      setArticles(data.articles)
-      alert(`${data.articles.length}件を読み込みました`)
+      const clean = sanitizeImportedArticles(data, Date.now())
+      setArticles(clean)
+      alert(`${clean.length}件を読み込みました`)
     } catch {
       alert('インポートに失敗しました(JSON形式が不正です)')
     } finally {
