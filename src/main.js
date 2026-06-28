@@ -8,6 +8,7 @@ import { addArticle, updateArticle, removeArticle } from './lib/store.js'
 import { openEditModal } from './ui/editModal.js'
 import { initAddBar } from './ui/addBar.js'
 import { initFilterBar } from './ui/filterBar.js'
+import { initBackup } from './ui/backup.js'
 
 const state = {
   articles: load(),
@@ -57,6 +58,11 @@ initAddBar({
     onDataChanged()
     return true
   },
+})
+
+initBackup({
+  getArticles: () => state.articles,
+  setArticles: (arr) => { state.articles = arr; onDataChanged() },
 })
 
 onDataChanged()
