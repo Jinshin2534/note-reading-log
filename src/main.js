@@ -65,6 +65,14 @@ initBackup({
   setArticles: (arr) => { state.articles = arr; onDataChanged() },
 })
 
+// 他コンテキスト(拡張ポップアップ)や他タブでlocalStorageが変わったら同期
+window.addEventListener('storage', (e) => {
+  if (e.key === 'note-reading-log') {
+    state.articles = load()
+    renderView()
+  }
+})
+
 onDataChanged()
 
 // デバッグ用に公開(手動検証で使用)
