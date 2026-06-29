@@ -81,7 +81,7 @@ pnpm build:ext # 拡張のビルド(extension-dist/ と dist/*.xpi)
 
 ### 仕様メモ
 
-- Web版のメタ取得は CORSプロキシ(corsproxy.io → allorigins)経由のベストエフォート。全滅時は手動入力にフォールバックします。拡張版はページから直接読むためプロキシ不要です。
+- Web版のメタ取得は Vercel のサーバーレス関数 `/api/fetch`(note.com限定・SSRF対策つき)経由で取得します。関数が無い環境(ローカル `pnpm dev` など)では CORSプロキシ → 手動入力へ自動フォールバック。拡張版はページから直接読むため不要です。
 - 保存形式: `{ version: 1, articles: [...] }`(エクスポートJSONも同形式)。
 - ステータス: あとで読む / 読んでる途中 / 読んだ。
 - 拡張は Manifest V3、Chrome系 / Firefox 両対応(`const ext = globalThis.browser ?? globalThis.chrome` でAPI差を吸収)。
