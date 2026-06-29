@@ -2,7 +2,7 @@ import { queryActiveTab, sendMessageToTab, openExtPage } from './ext.js'
 import { load, save } from '../src/io/storage.js'
 import { addArticle } from '../src/lib/store.js'
 import { idFromUrl } from '../src/lib/url.js'
-import { escapeHtml, escapeAttr } from '../src/ui/render.js'
+import { escapeAttr } from '../src/ui/render.js'
 
 const statusLine = document.getElementById('status-line')
 const formArea = document.getElementById('form-area')
@@ -63,10 +63,18 @@ function showForm(meta) {
 
 function saveRecord(meta) {
   const get = (n) => formArea.querySelector(`[name="${n}"]`).value
+  let id
+  try {
+    id = idFromUrl(meta.url)
+  } catch {
+    statusLine.textContent = 'URLが正しくありません。'
+    statusLine.classList.add('error')
+    return
+  }
   const status = get('status')
   const now = Date.now()
   const record = {
-    id: idFromUrl(meta.url),
+    id,
     url: meta.url,
     title: get('title').trim(),
     author: get('author').trim(),

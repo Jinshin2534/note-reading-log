@@ -69,6 +69,7 @@ initBackup({
 window.addEventListener('storage', (e) => {
   if (e.key === 'note-reading-log') {
     state.articles = load()
+    if (filterBar) filterBar.refreshOptions(uniqueTags(state.articles), uniqueAuthors(state.articles))
     renderView()
   }
 })
